@@ -1,4 +1,7 @@
-(** A pure reducer. *)
+(** A pure reducer. See {{:https://github.com/logseq/stm_spec/blob/0bd616b218fab620e2536f4e16b523708bef68ce/examples/retry.ml#L1-L30}the Delivery module} in
+    [examples/retry.ml] for configuration, initialization, and a step that
+    requests a resend without performing any I/O. Run the example from the
+    repository root with [dune exec examples/retry.exe]. *)
 module type S = sig
   type t
   type input_event
@@ -21,7 +24,9 @@ module type S = sig
   val show : t -> string
 end
 
-(** A reducer together with its property-testing contract. *)
+(** A reducer together with its property-testing contract. See
+    {{:https://github.com/logseq/stm_spec/blob/0bd616b218fab620e2536f4e16b523708bef68ce/examples/retry.ml#L32-L57}the Contract module} for preconditions, postconditions,
+    and a generator that selects inputs admissible in the current state. *)
 module type TEST = sig
   include S
 
