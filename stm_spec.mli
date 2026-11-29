@@ -1,5 +1,5 @@
-(** A pure reducer. See {{:https://github.com/logseq/stm_spec/blob/cd8e0a869369a554debde662331d372c96b4b69f/examples/state_machine.mli}[state_machine.mli]} and
-    {{:https://github.com/logseq/stm_spec/blob/cd8e0a869369a554debde662331d372c96b4b69f/examples/state_machine.ml}[state_machine.ml]}
+(** A pure reducer. See {{:https://github.com/logseq/stm_spec/blob/6be55ae0999023184c1c02a1535a1076b96dbd52/examples/state_machine.mli}[state_machine.mli]} and
+    {{:https://github.com/logseq/stm_spec/blob/6be55ae0999023184c1c02a1535a1076b96dbd52/examples/state_machine.ml}[state_machine.ml]}
     in the repository for a reducer that requests a resend without performing I/O. *)
 module type S = sig
   type t
@@ -24,8 +24,8 @@ module type S = sig
 end
 
 (** A reducer together with its property-testing contract. See
-    {{:https://github.com/logseq/stm_spec/blob/cd8e0a869369a554debde662331d372c96b4b69f/examples/test_contract.mli}[test_contract.mli]} and
-    {{:https://github.com/logseq/stm_spec/blob/cd8e0a869369a554debde662331d372c96b4b69f/examples/test_contract.ml}[test_contract.ml]} in the repository
+    {{:https://github.com/logseq/stm_spec/blob/6be55ae0999023184c1c02a1535a1076b96dbd52/examples/test_contract.mli}[test_contract.mli]} and
+    {{:https://github.com/logseq/stm_spec/blob/6be55ae0999023184c1c02a1535a1076b96dbd52/examples/test_contract.ml}[test_contract.ml]} in the repository
     for shared types, transition checks, and a state-dependent generator. *)
 module type TEST = sig
   include S
