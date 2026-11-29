@@ -1,7 +1,6 @@
-(** A pure reducer. See {{:https://github.com/logseq/stm_spec/blob/0bd616b218fab620e2536f4e16b523708bef68ce/examples/retry.ml#L1-L30}the Delivery module} in
-    [examples/retry.ml] for configuration, initialization, and a step that
-    requests a resend without performing any I/O. Run the example from the
-    repository root with [dune exec examples/retry.exe]. *)
+(** A pure reducer. See {{:https://github.com/logseq/stm_spec/blob/cd8e0a869369a554debde662331d372c96b4b69f/examples/state_machine.mli}[state_machine.mli]} and
+    {{:https://github.com/logseq/stm_spec/blob/cd8e0a869369a554debde662331d372c96b4b69f/examples/state_machine.ml}[state_machine.ml]}
+    in the repository for a reducer that requests a resend without performing I/O. *)
 module type S = sig
   type t
   type input_event
@@ -25,8 +24,9 @@ module type S = sig
 end
 
 (** A reducer together with its property-testing contract. See
-    {{:https://github.com/logseq/stm_spec/blob/0bd616b218fab620e2536f4e16b523708bef68ce/examples/retry.ml#L32-L57}the Contract module} for preconditions, postconditions,
-    and a generator that selects inputs admissible in the current state. *)
+    {{:https://github.com/logseq/stm_spec/blob/cd8e0a869369a554debde662331d372c96b4b69f/examples/test_contract.mli}[test_contract.mli]} and
+    {{:https://github.com/logseq/stm_spec/blob/cd8e0a869369a554debde662331d372c96b4b69f/examples/test_contract.ml}[test_contract.ml]} in the repository
+    for shared types, transition checks, and a state-dependent generator. *)
 module type TEST = sig
   include S
 
