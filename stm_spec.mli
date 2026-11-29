@@ -9,7 +9,10 @@ module type S = sig
     ; effects : output_instruction list
     }
 
-  val initial : t
+  type config
+  type create_error
+
+  val initial : config -> (t, create_error) result
 
   val step : t -> input_event -> transition
   (** Compute the next state and requested instructions without executing them. *)
