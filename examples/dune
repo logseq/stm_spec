@@ -1,0 +1,3 @@
+(library
+ (name delivery_example)
+ (libraries stm_spec qcheck-core))

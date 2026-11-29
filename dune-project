@@ -1,0 +1,10 @@
+(lang dune 3.0)
+(name stm_spec)
+(generate_opam_files true)
+(source (github logseq/stm_spec))
+(authors "Logseq")
+(maintainers "Logseq <https://github.com/logseq/stm_spec/issues>")
+(package
+ (name stm_spec)
+ (synopsis "Module types for pure OCaml state machines")
+ (depends ocaml qcheck-core))
