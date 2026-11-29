@@ -6,10 +6,15 @@ Build with `dune build @install` or install locally with `opam install .`. Add `
 
 ## Example: retrying a webhook delivery
 
-Start with a delivery already in flight and a budget of one retry. A network timeout requests a resend; an acknowledgement completes delivery. The reducer is synchronous and never sends a request itself. Run the example from the repository root (it is not installed):
+A network timeout requests a resend; an acknowledgement completes delivery. The reducer never sends a request itself. See [the business interface](examples/state_machine.mli) and [the test interface](examples/test_contract.mli) for how to include the signatures while sharing types.
 
-```console
-$ dune exec examples/retry.exe
-timeout -> in flight (0 retries left); instructions=[resend]
-accepted -> delivered; instructions=[]
-```
+Build the private example library from the repository root with `dune build examples/delivery_example.cma`. It has no executable and is not installed. Within this Dune project, a consumer can add `(libraries delivery_example)` and use the wrapped modules directly:
+
+~~~ocaml
+module Machine = Delivery_example.State_machine
+module Contract = Delivery_example.Test_contract
+
+let check_timeout state =
+  let transition = Machine.step state Machine.Timeout in
+  Contract.postcond state Machine.Timeout transition
+~~~
