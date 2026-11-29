@@ -1,4 +1,4 @@
-type t = In_flight of int | Delivered | Exhausted
+type t = private In_flight of int | Delivered | Exhausted
 type input_event = Timeout | Accepted | Inspect
 type output_instruction = Resend
 type config = { max_retries : int }

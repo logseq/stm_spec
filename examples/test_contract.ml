@@ -6,7 +6,7 @@ let precond state event =
 let postcond state event { next; effects } =
   match state, event with
   | _, Inspect -> next = state && effects = []
-  | In_flight _, Accepted -> next = Delivered && effects = []
+  | In_flight _, Accepted -> (match next with Delivered -> effects = [] | In_flight _ | Exhausted -> false)
   | In_flight budget, Timeout ->
       (match next with
        | In_flight left -> left >= 0 && left = budget - 1 && effects = [Resend]
