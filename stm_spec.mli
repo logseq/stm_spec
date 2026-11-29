@@ -3,6 +3,10 @@
     in the repository for a reducer that requests a resend without performing I/O. *)
 module type S = sig
   type t
+  (** Machine state. If the concrete module exposes state constructors in its
+      [.mli], declare the variant [private] so callers can match on states but
+      cannot construct them directly. Otherwise, leave [t] abstract. *)
+
   type input_event
   type output_instruction
 
