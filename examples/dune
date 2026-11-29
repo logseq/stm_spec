@@ -1,0 +1,3 @@
+(executable
+ (name retry)
+ (libraries stm_spec qcheck-core))
