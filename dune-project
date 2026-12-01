@@ -1,4 +1,5 @@
-(lang dune 3.0)
+(lang dune 3.8)
+(using melange 0.1)
 (name stm_spec)
 (generate_opam_files true)
 (source (github logseq/stm_spec))
@@ -8,3 +9,7 @@
  (name stm_spec)
  (synopsis "Module types for pure OCaml state machines")
  (depends ocaml qcheck-core))
+(package
+ (name stm_spec_melange)
+ (synopsis "Pure reducer interface for Melange")
+ (depends ocaml melange))
