@@ -2,7 +2,9 @@
 
 An interface-only OCaml package. `Stm_spec.S` describes a pure state transition and its requested output instructions. `Stm_spec.TEST` extends it with preconditions, postconditions and a state-dependent QCheck input generator.
 
-Build with `dune build @install` or install locally with `opam install .`. Add `stm_spec` to your Dune `libraries` and package dependencies. A consumer interface can use `include Stm_spec.S` or `include Stm_spec.TEST`. There is no implementation to select or link.
+For OCaml, build with `dune build -p stm_spec @install` or install with `opam install ./stm_spec.opam`. Add `stm_spec` to your Dune `libraries` and package dependencies, then use `include Stm_spec.S` or `include Stm_spec.TEST`.
+
+For Melange, build with `dune build -p stm_spec_melange @install` or install with `opam install ./stm_spec_melange.opam`. Add `stm_spec_melange` to your Dune `libraries` and package dependencies, then use `include Stm_spec_melange.S`. Both packages use the same reducer signature. The QCheck contract is available through the OCaml package.
 
 ## Example: retrying a webhook delivery
 

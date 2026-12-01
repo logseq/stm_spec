@@ -1,5 +1,5 @@
 (library
  (name stm_spec)
  (public_name stm_spec)
- (modules_without_implementation stm_spec)
+ (modules_without_implementation stm_spec stm_spec_core)
  (libraries qcheck-core))

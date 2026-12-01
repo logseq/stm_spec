@@ -1,0 +1,10 @@
+(rule
+ (target stm_spec_melange.mli)
+ (deps ../stm_spec_core.mli)
+ (action (copy %{deps} %{target})))
+
+(library
+ (name stm_spec_melange)
+ (public_name stm_spec_melange)
+ (modes melange)
+ (modules_without_implementation stm_spec_melange))
