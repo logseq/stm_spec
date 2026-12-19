@@ -6,8 +6,8 @@ authors: ["Logseq"]
 homepage: "https://github.com/logseq/stm_spec"
 bug-reports: "https://github.com/logseq/stm_spec/issues"
 depends: [
+  "dune" {>= "3.8"}
   "ocaml" {= "5.5.2"}
-  "dune" {>= "3.8" & = "3.24.2"}
   "qcheck-core"
   "odoc" {with-doc}
 ]

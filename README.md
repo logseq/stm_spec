@@ -6,7 +6,7 @@ For OCaml, build with `dune build -p stm_spec @install` or install with `opam in
 
 For Melange, build with `dune build -p stm_spec_melange @install` or install with `opam install ./stm_spec_melange.opam`. Add `stm_spec_melange` to your Dune `libraries` and package dependencies, then use `include Stm_spec_melange.S`. Both packages use the same reducer signature. The QCheck contract is available through the OCaml package.
 
-Build with opam 2.6.1 and the versions pinned in `dune-project`.
+Build with opam 2.6.1, Dune 3.24.2 and the versions pinned in `dune-project`.
 
 ## Example: retrying a webhook delivery
 

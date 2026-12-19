@@ -8,8 +8,8 @@
 (package
  (name stm_spec)
  (synopsis "Module types for pure OCaml state machines")
- (depends (ocaml (= 5.5.2)) (dune (= 3.24.2)) qcheck-core))
+ (depends (ocaml (= 5.5.2)) qcheck-core))
 (package
  (name stm_spec_melange)
  (synopsis "Pure reducer interface for Melange")
- (depends (ocaml (= 5.5.2)) (dune (= 3.24.2)) (melange (= 7.0.1-55))))
+ (depends (ocaml (= 5.5.2)) (melange (= 7.0.1-55))))
