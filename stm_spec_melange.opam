@@ -7,8 +7,8 @@ homepage: "https://github.com/logseq/stm_spec"
 bug-reports: "https://github.com/logseq/stm_spec/issues"
 depends: [
   "dune" {>= "3.8"}
-  "ocaml"
-  "melange"
+  "ocaml" {= "5.5.2"}
+  "melange" {= "7.0.1-55"}
   "odoc" {with-doc}
 ]
 build: [
